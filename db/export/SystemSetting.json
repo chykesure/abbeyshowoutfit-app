@@ -1,0 +1,22 @@
+[
+  {
+    "key": "auto_backup",
+    "value": "true",
+    "updatedAt": 1797954846494
+  },
+  {
+    "key": "fx_usd",
+    "value": "1600",
+    "updatedAt": 1797954846495
+  },
+  {
+    "key": "fx_gbp",
+    "value": "2000",
+    "updatedAt": 1797954846495
+  },
+  {
+    "key": "fx_eur",
+    "value": "1750",
+    "updatedAt": 1797954846496
+  }
+]

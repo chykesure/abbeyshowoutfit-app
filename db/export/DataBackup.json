@@ -1,0 +1,28 @@
+[
+  {
+    "id": "cmxynjzt10017nq19hdh88jal",
+    "filename": "aso-1797940841216-10297d06.aso.bak",
+    "label": "First production backup",
+    "sizeBytes": 185089,
+    "tableCount": 20,
+    "recordCount": 471,
+    "checksum": "5dfdb0c1cfb735ad75d9c05cd4674bb1ebd7da32a710fc2a9f05411c241cd42c",
+    "encrypted": 1,
+    "createdById": "cmxy9ndqr0003vt8y1tdaao3b",
+    "createdByName": "Adewale Abiodun",
+    "createdAt": 1797940841221
+  },
+  {
+    "id": "cmxyvy7v50009nsisdgzbe64t",
+    "filename": "aso-1797954941776-3b950619.aso.bak",
+    "label": "Auto daily backup",
+    "sizeBytes": 194888,
+    "tableCount": 20,
+    "recordCount": 482,
+    "checksum": "2e129b38a2fd91eab3ba4d37b7484a04339b18614b8ba0cc1d5698202d8e212b",
+    "encrypted": 1,
+    "createdById": "cmxy9ndqr0003vt8y1tdaao3b",
+    "createdByName": "Adewale Abiodun",
+    "createdAt": 1797954941778
+  }
+]

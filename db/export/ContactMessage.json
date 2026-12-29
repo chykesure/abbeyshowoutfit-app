@@ -1,0 +1,42 @@
+[
+  {
+    "id": "cmxy9ndx700k7vt8yz8e853sr",
+    "name": "Miriam Ojo",
+    "email": "miriam.ojo@gmail.com",
+    "phone": "+234 803 123 4567",
+    "subject": "Enquiry from website",
+    "message": "I need 20 aso-ebi sets for a March wedding in Ibadan. Do you handle out-of-state delivery?",
+    "handled": 0,
+    "createdAt": 1797595200000
+  },
+  {
+    "id": "cmxy9ndx700k8vt8ygskp39lk",
+    "name": "Dan Princewill",
+    "email": "dan.prince@outlook.com",
+    "phone": "+234 812 987 6543",
+    "subject": "Enquiry from website",
+    "message": "Corporate uniforms for our 40-man hotel staff. Can you visit our site in PH for measurements?",
+    "handled": 0,
+    "createdAt": 1797768000000
+  },
+  {
+    "id": "cmxy9ndx800k9vt8yrd8mgrd3",
+    "name": "Halima Bala",
+    "email": "halimabala@gmail.com",
+    "phone": "+234 806 456 7890",
+    "subject": "Enquiry from website",
+    "message": "What is the price range for a custom bridal gown with lace supplied by us?",
+    "handled": 0,
+    "createdAt": 1797768000000
+  },
+  {
+    "id": "cmxywi12v000ynsis644vmhwo",
+    "name": "POLYCARP PASCAL CHIKE",
+    "email": "polycarpchike@gmail.com",
+    "phone": "+2349133273608",
+    "subject": "I need Aso-ebi",
+    "message": "Please kindly reach out to me",
+    "handled": 0,
+    "createdAt": 1797955866104
+  }
+]

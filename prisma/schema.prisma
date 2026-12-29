@@ -1,0 +1,579 @@
+// Abbeyshowoutfit — Fashion Business Management Ecosystem
+// Modeled on grox_shopping_store_app architecture (Next.js + Prisma + RBAC)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Branch {
+  id            String     @id @default(cuid())
+  name          String
+  code          String     @unique
+  address       String
+  city          String
+  state         String
+  country       String     @default("Nigeria")
+  phone         String
+  email         String?
+  isHeadQuarter Boolean    @default(false)
+  active        Boolean    @default(true)
+  createdAt     DateTime   @default(now())
+  users         User[]
+  customers     Customer[]
+  products      Product[]
+  fabrics       Fabric[]
+  orders        Order[]
+  expenses      Expense[]
+}
+
+model User {
+  id               String           @id @default(cuid())
+  email            String           @unique
+  passwordHash     String
+  name             String
+  phone            String?
+  role             String // MANAGING_DIRECTOR | GENERAL_MANAGER | BRANCH_MANAGER | ACCOUNTANT | SALES_OFFICER | PRODUCTION_MANAGER | TAILOR | STOREKEEPER | CUSTOMER
+  branchId         String?
+  branch           Branch?          @relation(fields: [branchId], references: [id])
+  avatarColor      String           @default("#D4A017")
+  active           Boolean          @default(true)
+  // TOTP two-factor authentication (optional, per staff account)
+  twoFactorEnabled Boolean          @default(false)
+  twoFactorSecret  String?
+  // per-user permission overrides on top of the role (JSON arrays of module keys)
+  permAdd          String?
+  permRemove       String?
+  createdAt        DateTime         @default(now())
+  customer         Customer?
+  productions      ProductionTask[]
+  sessions         Session[]
+  notifications    Notification[]
+}
+
+/// Editable role definitions. The 8 built-in staff roles are seeded as
+/// isSystem rows (customisable but not deletable); custom roles created from
+/// the dashboard live here too. `modules` is a JSON array of module keys.
+model RolePreset {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  name        String
+  description String?
+  isSystem    Boolean  @default(false)
+  modules     String   @default("[]")
+  createdAt   DateTime @default(now())
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Customer {
+  id            String        @id @default(cuid())
+  userId        String?       @unique
+  user          User?         @relation(fields: [userId], references: [id])
+  name          String
+  email         String?       @unique
+  phone         String
+  whatsapp      String?
+  address       String?
+  city          String?
+  gender        String? // MALE | FEMALE
+  branchId      String?
+  branch        Branch?       @relation(fields: [branchId], references: [id])
+  loyaltyTier   String        @default("BRONZE") // BRONZE | SILVER | GOLD | PLATINUM
+  loyaltyPoints Int           @default(0)
+  totalSpent    Float         @default(0)
+  notes         String?
+  createdAt     DateTime      @default(now())
+  measurements  Measurement[]
+  orders        Order[]
+  appointments  Appointment[]
+  reviews       Review[]
+  wishlistItems WishlistItem[]
+}
+
+model Measurement {
+  id            String   @id @default(cuid())
+  customerId    String
+  customer      Customer @relation(fields: [customerId], references: [id])
+  label         String // e.g. "Agbada Set", "Native Shirt", "Gown"
+  template      String // FULL_NATIVE | SHIRT_ONLY | TROUSER_ONLY | GOWN | SUIT | SKIRT_BLOUSE | AGBADA
+  unit          String   @default("inches")
+  // upper body
+  neck          Float?
+  shoulder      Float?
+  chest         Float?
+  bust          Float?
+  underBust     Float?
+  sleeveLength  Float?
+  armLength     Float?
+  bicep         Float?
+  shirtLength   Float?
+  // lower body
+  waist         Float?
+  hips          Float?
+  thigh         Float?
+  knee          Float?
+  inseam        Float?
+  trouserLength Float?
+  skirtLength   Float?
+  gownLength    Float?
+  // meta
+  takenById     String?
+  takenBy       String?
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Supplier {
+  id      String   @id @default(cuid())
+  name    String
+  contact String?
+  phone   String?
+  email   String?
+  address String?
+  fabrics Fabric[]
+}
+
+model Fabric {
+  id           String          @id @default(cuid())
+  name         String
+  code         String          @unique
+  type         String // ANKARA | LACE | ASO_OKE | SILK | COTTON | WOOL | GEORGE | CHIFFON | DAMASK | LINEN
+  color        String
+  unit         String          @default("yards")
+  quantity     Float           @default(0)
+  reorderLevel Float           @default(10)
+  unitPrice    Float           @default(0)
+  branchId     String?
+  branch       Branch?         @relation(fields: [branchId], references: [id])
+  supplierId   String?
+  supplier     Supplier?       @relation(fields: [supplierId], references: [id])
+  createdAt    DateTime        @default(now())
+  movements    StockMovement[]
+}
+
+model Product {
+  id           String      @id @default(cuid())
+  name         String
+  sku          String      @unique
+  category     String // AGBADA | KAFTAN | SENATOR | GOWN | ANKARA_SET | SUIT | BOUBOU | TWO_PIECE | KIDS | ACCESSORIES
+  description  String?
+  price        Float
+  comparePrice Float?
+  sizes        String      @default("S,M,L,XL,XXL") // comma separated
+  colors       String      @default("") // comma separated
+  fabric       String?
+  stock        Int         @default(0)
+  featured     Boolean     @default(false)
+  image        String?
+  // extra gallery photos, comma separated URLs (first impression = the main `image`)
+  images       String      @default("")
+  branchId     String?
+  branch       Branch?     @relation(fields: [branchId], references: [id])
+  active       Boolean     @default(true)
+  createdAt    DateTime    @default(now())
+  orderItems   OrderItem[]
+  reviews      Review[]
+  wishlistedBy WishlistItem[]
+}
+
+model Order {
+  id              String           @id @default(cuid())
+  orderNo         String           @unique
+  type            String // READY_MADE | CUSTOM
+  channel         String           @default("ONLINE") // ONLINE | WALKIN | WHATSAPP
+  customerId      String
+  customer        Customer         @relation(fields: [customerId], references: [id])
+  branchId        String?
+  branch          Branch?          @relation(fields: [branchId], references: [id])
+  status          String           @default("PENDING") // PENDING | CONFIRMED | IN_PRODUCTION | QUALITY_CHECK | READY | DELIVERED | CANCELLED
+  // custom order fields
+  occasion        String?
+  clothingType    String?
+  fabricChoice    String?
+  designNotes     String?
+  referenceImage  String?
+  measurementId   String?
+  quotationPrice  Float?
+  // money
+  subtotal        Float            @default(0)
+  discount        Float            @default(0)
+  deliveryFee     Float            @default(0)
+  total           Float            @default(0)
+  amountPaid      Float            @default(0)
+  paymentStatus   String           @default("UNPAID") // UNPAID | DEPOSIT | PARTIAL | PAID
+  // delivery
+  deliveryDate    DateTime?
+  deliveryAddress String?
+  priority        String           @default("NORMAL") // NORMAL | EXPRESS
+  notes           String?
+  // marketing ledger: discount code used + loyalty points redeemed, kept transparent
+  couponCode      String?
+  pointsRedeemed  Int              @default(0)
+  reviewRequested Boolean          @default(false) // post-delivery "rate your outfit" already sent
+  createdById     String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  items           OrderItem[]
+  payments        Payment[]
+  productionTasks ProductionTask[]
+  reminders       ReminderLog[]
+}
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id])
+  productId   String?
+  product     Product? @relation(fields: [productId], references: [id])
+  name        String
+  description String?
+  size        String?
+  color       String?
+  quantity    Int      @default(1)
+  unitPrice   Float
+}
+
+model Payment {
+  id            String    @id @default(cuid())
+  orderId       String
+  order         Order     @relation(fields: [orderId], references: [id])
+  amount        Float
+  method        String    @default("BANK_TRANSFER") // BANK_TRANSFER | CASH | POS
+  reference     String? // customer-provided transfer reference
+  bankName      String?
+  status        String    @default("PENDING") // PENDING | CONFIRMED | REJECTED
+  confirmedById String?
+  confirmedAt   DateTime?
+  proofNote     String?
+  createdAt     DateTime  @default(now())
+}
+
+model ProductionTask {
+  id           String    @id @default(cuid())
+  orderId      String
+  order        Order     @relation(fields: [orderId], references: [id])
+  stage        String    @default("CUTTING") // CUTTING | STITCHING | FINISHING | QUALITY_CHECK | READY
+  status       String    @default("PENDING") // PENDING | IN_PROGRESS | COMPLETED
+  tailorId     String?
+  tailor       User?     @relation(fields: [tailorId], references: [id])
+  assignedById String?
+  notes        String?
+  deadline     DateTime?
+  startedAt    DateTime?
+  completedAt  DateTime?
+  createdAt    DateTime  @default(now())
+}
+
+model StockMovement {
+  id           String   @id @default(cuid())
+  fabricId     String
+  fabric       Fabric   @relation(fields: [fabricId], references: [id])
+  type         String // IN | OUT | TRANSFER | ADJUSTMENT | DAMAGED
+  quantity     Float
+  fromBranchId String?
+  toBranchId   String?
+  reference    String?
+  note         String?
+  createdById  String?
+  createdAt    DateTime @default(now())
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  branchId    String?
+  branch      Branch?  @relation(fields: [branchId], references: [id])
+  category    String // RENT | SALARIES | UTILITIES | MATERIALS | EQUIPMENT | MARKETING | TRANSPORT | MISC
+  description String
+  amount      Float
+  date        DateTime @default(now())
+  createdById String?
+  createdAt   DateTime @default(now())
+}
+
+model Appointment {
+  id         String   @id @default(cuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id])
+  orderId    String?
+  type       String   @default("FITTING") // FITTING | CONSULTATION | MEASUREMENT | DELIVERY
+  date       DateTime
+  time       String?
+  branchId   String?
+  status     String   @default("SCHEDULED") // SCHEDULED | COMPLETED | CANCELLED
+  notes      String?
+  createdAt  DateTime @default(now())
+}
+
+model BlogPost {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  excerpt     String
+  content     String
+  coverImage  String?
+  category    String // STYLE_GUIDE | BEHIND_SCENES | FABRIC_SPOTLIGHT | LOOKBOOK | NEWS
+  tags        String?
+  author      String
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+  views       Int       @default(0)
+  createdAt   DateTime  @default(now())
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String?
+  content   String
+  rating    Int      @default(5)
+  approved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  role      String? // broadcast to role
+  title     String
+  message   String
+  type      String   @default("INFO") // INFO | SUCCESS | WARNING | DANGER
+  link      String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// Delivery reminder engine: production team reminds themselves to contact
+// customers ahead of the delivery date, configurable thresholds per the house.
+model ReminderSettings {
+  id                String   @id @default(cuid())
+  firstReminderDays Int      @default(3) // alert this many days before delivery date
+  finalReminderDays Int      @default(1) // final nudge window, in days
+  notifyRoles       String   @default("PRODUCTION_MANAGER,BRANCH_MANAGER,MANAGING_DIRECTOR,GENERAL_MANAGER")
+  autoNotify        Boolean  @default(true) // raise in-app notifications automatically
+  messageTemplate   String   @default("Hello {customer}, this is Abbeyshowoutfit. Your {item} (order {orderNo}) is scheduled for delivery on {date}. Kindly confirm you will be available to receive it. Thank you!")
+  updatedAt         DateTime @updatedAt
+}
+
+model ReminderLog {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id])
+  kind        String   // FIRST | FINAL | MANUAL
+  channel     String   @default("WHATSAPP") // WHATSAPP | CALL | INTERNAL
+  note        String?
+  createdById String?
+  createdAt   DateTime @default(now())
+}
+
+model AcademyEvent {
+  id            String                @id @default(cuid())
+  title         String
+  type          String // SEMINAR | WORKSHOP | COURSE
+  mode          String                @default("PHYSICAL") // PHYSICAL | VIRTUAL | HYBRID
+  description   String
+  facilitator   String
+  fee           Float                 @default(0)
+  capacity      Int                   @default(50)
+  startDate     DateTime
+  endDate       DateTime?
+  location      String?
+  image         String?
+  active        Boolean               @default(true)
+  createdAt     DateTime              @default(now())
+  registrations AcademyRegistration[]
+}
+
+model AcademyRegistration {
+  id        String       @id @default(cuid())
+  eventId   String
+  event     AcademyEvent @relation(fields: [eventId], references: [id])
+  name      String
+  email     String
+  phone     String
+  paid      Boolean      @default(false)
+  status    String       @default("REGISTERED") // REGISTERED | CONFIRMED | ATTENDED | CANCELLED
+  createdAt DateTime     @default(now())
+}
+
+// Website page content for the Fashion Academy. One editable row, managed from
+// the dashboard so the public /academy page shows real house copy, not generic text.
+model AcademySettings {
+  id                String   @id @default(cuid())
+  kicker            String   @default("Abbeyshow Academy")
+  heroTitle         String   @default("Learn The Craft Behind The Crown")
+  heroBody          String   @default("Since 2019 the academy has trained 400+ tailors, illustrators and fashion entrepreneurs. Physical workshops at our Ilesa Show Room and Production Office, hybrid courses and virtual masterclasses.")
+  heroImage         String?
+  statsLine         String   @default("Since 2019 · 400+ trained · Physical, hybrid & virtual classes")
+  scholarshipsTitle String   @default("Scholarships")
+  scholarshipsBody  String   @default("Ten full scholarship slots are open for the 2026 Pattern Drafting & Illustration cohort, need-and-merit based, ages 16 to 35. Interviews hold in January at our Show Room in Ilesa, Osun State; classes begin in March. As our founder says: \u201cGod is the Great Designer, and the next great designers are already among us, waiting for a chance.\u201d")
+  ctaTitle          String   @default("Ready To Learn The Craft?")
+  ctaBody           String   @default("Register for any upcoming seminar, workshop or course, or chat with the academy team for guidance on the right class for you.")
+  updatedAt         DateTime @updatedAt
+}
+
+
+// ---------------------------------------------------------------------------
+// Data Management & Security (backup / restore / erase / audit trail)
+// ---------------------------------------------------------------------------
+model DataBackup {
+  id            String   @id @default(cuid())
+  filename      String   @unique // random unguessable name of the encrypted file on disk
+  label         String?  // human-friendly label entered by the admin
+  sizeBytes     Int
+  tableCount    Int
+  recordCount   Int
+  checksum      String // SHA-256 of the encrypted file, verified before download/restore
+  encrypted     Boolean  @default(true) // AES-256-GCM at rest
+  createdById   String
+  createdByName String
+  createdAt     DateTime @default(now())
+}
+
+// Append-only security audit trail. Never erased by the data module itself.
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String
+  actorName String
+  actorRole String
+  action    String // BACKUP_CREATE | BACKUP_DOWNLOAD | BACKUP_DELETE | BACKUP_RESTORE | DATA_ERASE | LOGIN_DENIED | VERIFY_FAIL
+  target    String? // backup filename or erase scope
+  detail    String?
+  ip        String?
+  userAgent String?
+  severity  String   @default("INFO") // INFO | WARNING | CRITICAL
+  createdAt DateTime @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Security Watch: every suspicious or notable authentication event lands here
+// so the Managing Director can monitor hacker activity from the dashboard.
+// ---------------------------------------------------------------------------
+model SecurityEvent {
+  id        String   @id @default(cuid())
+  kind      String   // LOGIN_FAILED | LOGIN_LOCKOUT | LOGIN_SUCCESS | RATE_LIMITED | 2FA_FAIL | REGISTER | PROBE_BLOCKED
+  email     String?  // the account targeted, when known
+  ip        String?
+  userAgent String?
+  detail    String?
+  severity  String   @default("INFO") // INFO | WARNING | CRITICAL
+  createdAt DateTime @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Growth layer: reviews, wishlist, Aso-Ebi groups, coupons, system settings
+// ---------------------------------------------------------------------------
+
+model Review {
+  id          String    @id @default(cuid())
+  productId   String
+  product     Product   @relation(fields: [productId], references: [id])
+  customerId  String?
+  customer    Customer? @relation(fields: [customerId], references: [id])
+  name        String // display name at the time of posting
+  rating      Int       @default(5) // 1..5
+  title       String?
+  content     String
+  photo       String? // optional customer photo of the outfit
+  verifiedBuyer Boolean @default(false) // has a DELIVERED order containing this product
+  approved    Boolean   @default(false) // moderation queue, house approves before it shows
+  createdAt   DateTime  @default(now())
+}
+
+model WishlistItem {
+  id         String   @id @default(cuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id])
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id])
+  createdAt  DateTime @default(now())
+
+  @@unique([customerId, productId])
+}
+
+// Aso-Ebi: one organizer opens a group order for an event, members join with
+// their own style + measurements, the house produces and delivers in bulk.
+model AsoEbiGroup {
+  id                  String   @id @default(cuid())
+  code                String   @unique // shareable join code, e.g. ASO-WEDDING-7K2X
+  eventName           String
+  eventDate           DateTime?
+  clothingType        String // AGBADA | SENATOR | GOWN | ANKARA_SET | KAFTAN | SUIT | OTHER
+  fabricNote          String? // "uniform lace provided by organizer" etc
+  colorTheme          String?
+  organizerName       String
+  organizerPhone      String
+  organizerCustomerId String?
+  deadline            DateTime? // ordering deadline for members
+  bulkPrice           Float? // agreed per-member price when the house quotes
+  status              String   @default("OPEN") // OPEN | CLOSED | FULFILLED
+  notes               String?
+  createdAt           DateTime @default(now())
+  members             AsoEbiMember[]
+}
+
+model AsoEbiMember {
+  id        String      @id @default(cuid())
+  groupId   String
+  group     AsoEbiGroup @relation(fields: [groupId], references: [id])
+  name      String
+  phone     String
+  gender    String? // MALE | FEMALE
+  styleNote String? // preferred style within the uniform (short sleeves, cap, etc)
+  // quick measurements captured at join time (inches), full fitting later
+  shoulder  Float?
+  chest     Float?
+  waist     Float?
+  hip       Float?
+  sleeveLen Float?
+  length    Float? // shirt/gown length
+  orderNo   String? // linked production order when created
+  paid      Boolean     @default(false)
+  createdAt DateTime    @default(now())
+}
+
+model Coupon {
+  id         String    @id @default(cuid())
+  code       String    @unique
+  type       String    @default("PERCENT") // PERCENT | FIXED
+  value      Float // percent (1-100) or fixed naira amount
+  minSpend   Float     @default(0)
+  expiresAt  DateTime?
+  usageLimit Int       @default(0) // 0 = unlimited
+  usedCount  Int       @default(0)
+  active     Boolean   @default(true)
+  note       String?
+  createdAt  DateTime  @default(now())
+}
+
+// Small key/value store for house-level switches (auto-backup on/off, FX rates…)
+model SystemSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "cmxyzody60005ns3n8p2hugld",
+    "key": "MANAGING_DIRECTOR",
+    "name": "Managing Director",
+    "description": null,
+    "isSystem": 1,
+    "modules": "[\"dashboard\",\"orders\",\"custom_orders\",\"production\",\"customers\",\"measurements\",\"inventory\",\"branches\",\"accounting\",\"reports\",\"revenue\",\"staff\",\"academy\",\"blog\",\"settings\",\"security\",\"data\"]",
+    "createdAt": 1797961201567
+  },
+  {
+    "id": "cmxyzody90006ns3nm2s10mzg",
+    "key": "GENERAL_MANAGER",
+    "name": "General Manager",
+    "description": null,
+    "isSystem": 1,
+    "modules": "[\"dashboard\",\"orders\",\"custom_orders\",\"production\",\"customers\",\"measurements\",\"inventory\",\"branches\",\"accounting\",\"reports\",\"revenue\",\"staff\",\"academy\",\"blog\",\"settings\",\"security\",\"data\"]",
+    "createdAt": 1797961201569
+  },
+  {
+    "id": "cmxyzodya0007ns3npm4dkslk",
+    "key": "BRANCH_MANAGER",
+    "name": "Branch Manager",
+    "description": null,
+    "isSystem": 1,
+    "modules": "[\"dashboard\",\"orders\",\"custom_orders\",\"production\",\"customers\",\"measurements\",\"inventory\",\"branches\",\"reports\"]",
+    "createdAt": 1797961201570
+  },
+  {
+    "id": "cmxyzodyc0008ns3ni1ql1mmj",
+    "key": "ACCOUNTANT",
+    "name": "Accountant",
+    "description": null,
+    "isSystem": 1,
+    "modules": "[\"dashboard\",\"orders\",\"accounting\",\"reports\",\"revenue\",\"customers\"]",
+    "createdAt": 1797961201572
+  },
+  {
+    "id": "cmxyzodyf0009ns3nt1ckja1n",
+    "key": "SALES_OFFICER",
+    "name": "Sales Officer",
+    "description": null,
+    "isSystem": 1,
+    "modules": "[\"dashboard\",\"orders\",\"custom_orders\",\"customers\",\"measurements\"]",
+    "createdAt": 1797961201575
+  },
+  {
+    "id": "cmxyzodz3000ans3ny6dlae0o",
+    "key": "PRODUCTION_MANAGER",
+    "name": "Production Manager",
+    "description": null,
+    "isSystem": 1,
+    "modules": "[\"dashboard\",\"production\",\"custom_orders\",\"measurements\",\"inventory\"]",
+    "createdAt": 1797961201599
+  },
+  {
+    "id": "cmxyzodz5000bns3n63u6spt7",
+    "key": "TAILOR",
+    "name": "Tailor",
+    "description": null,
+    "isSystem": 1,
+    "modules": "[\"production\",\"dashboard\"]",
+    "createdAt": 1797961201602
+  },
+  {
+    "id": "cmxyzodza000cns3n2h6czgx2",
+    "key": "STOREKEEPER",
+    "name": "Storekeeper",
+    "description": null,
+    "isSystem": 1,
+    "modules": "[\"inventory\"]",
+    "createdAt": 1797961201606
+  }
+]

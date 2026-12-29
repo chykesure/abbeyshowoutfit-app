@@ -1,0 +1,232 @@
+[
+  {
+    "id": "cmxy9ndwa00hdvt8yh8444dnw",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "RENT",
+    "description": "Head office rent, St Michaels Road",
+    "amount": 450000,
+    "date": 1790155800000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484827
+  },
+  {
+    "id": "cmxy9ndwb00hfvt8yi3krqjax",
+    "branchId": "cmxy9ndqr0001vt8yjsd5sofx",
+    "category": "RENT",
+    "description": "Ilesa showroom rent",
+    "amount": 600000,
+    "date": 1790242200000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484827
+  },
+  {
+    "id": "cmxy9ndwb00hhvt8ylmssps35",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "SALARIES",
+    "description": "Aba head office staff salaries, Nov",
+    "amount": 1450000,
+    "date": 1790674200000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484828
+  },
+  {
+    "id": "cmxy9ndwc00hjvt8ywue54j1t",
+    "branchId": "cmxy9ndqr0001vt8yjsd5sofx",
+    "category": "SALARIES",
+    "description": "Ilesa showroom salaries, Nov",
+    "amount": 780000,
+    "date": 1790760600000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484828
+  },
+  {
+    "id": "cmxy9ndwc00hlvt8y9wev35wh",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "MATERIALS",
+    "description": "Fabric restock, Kano Textile House",
+    "amount": 920000,
+    "date": 1791192600000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484829
+  },
+  {
+    "id": "cmxy9ndwd00hnvt8yax9fwjhm",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "UTILITIES",
+    "description": "Generator diesel + power",
+    "amount": 215000,
+    "date": 1791365400000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484829
+  },
+  {
+    "id": "cmxy9ndwe00hpvt8y24tjyynq",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "MARKETING",
+    "description": "Instagram ads, December campaign",
+    "amount": 180000,
+    "date": 1791883800000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484830
+  },
+  {
+    "id": "cmxy9ndwe00hrvt8y6lbb4b84",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "EQUIPMENT",
+    "description": "Industrial embroidery machine service",
+    "amount": 145000,
+    "date": 1792315800000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484831
+  },
+  {
+    "id": "cmxy9ndwf00htvt8y39d9r6jd",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "MATERIALS",
+    "description": "Lace restock, Lagos Lace Boutique",
+    "amount": 640000,
+    "date": 1792747800000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484831
+  },
+  {
+    "id": "cmxy9ndwg00hvvt8ynodlvlae",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "TRANSPORT",
+    "description": "Fabric haulage Kano-Lagos",
+    "amount": 96000,
+    "date": 1793179800000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484832
+  },
+  {
+    "id": "cmxy9ndwg00hxvt8y7hjoouks",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "SALARIES",
+    "description": "December salaries, all branches",
+    "amount": 2680000,
+    "date": 1793439000000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484832
+  },
+  {
+    "id": "cmxy9ndwh00hzvt8yhwwox72e",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "RENT",
+    "description": "Head office rent, Dec",
+    "amount": 850000,
+    "date": 1793611800000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484833
+  },
+  {
+    "id": "cmxy9ndwh00i1vt8y2eww3k93",
+    "branchId": "cmxy9ndqr0001vt8yjsd5sofx",
+    "category": "RENT",
+    "description": "Ilesa showroom rent, Dec",
+    "amount": 600000,
+    "date": 1793698200000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484834
+  },
+  {
+    "id": "cmxy9ndwi00i3vt8yhr0oincq",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "UTILITIES",
+    "description": "Electricity + water, all branches",
+    "amount": 186000,
+    "date": 1794130200000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484834
+  },
+  {
+    "id": "cmxy9ndwi00i5vt8y0cmqacvf",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "MATERIALS",
+    "description": "Ankara bulk purchase, Vlisco",
+    "amount": 480000,
+    "date": 1794648600000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484835
+  },
+  {
+    "id": "cmxy9ndwj00i7vt8yte3kom4e",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "MARKETING",
+    "description": "Influencer collab, 2 creators",
+    "amount": 250000,
+    "date": 1794994200000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484835
+  },
+  {
+    "id": "cmxy9ndwj00i9vt8y4sqnlcs3",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "EQUIPMENT",
+    "description": "New sewing machines x3",
+    "amount": 540000,
+    "date": 1795339800000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484836
+  },
+  {
+    "id": "cmxy9ndwk00ibvt8y50wtj9z3",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "MISC",
+    "description": "Store branding refresh",
+    "amount": 120000,
+    "date": 1795685400000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484836
+  },
+  {
+    "id": "cmxy9ndwk00idvt8y109q9vrw",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "SALARIES",
+    "description": "Tailor overtime, express orders",
+    "amount": 165000,
+    "date": 1796203800000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484837
+  },
+  {
+    "id": "cmxy9ndwl00ifvt8yojbs09cl",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "MATERIALS",
+    "description": "Accessories restock (gele, caps, beads)",
+    "amount": 210000,
+    "date": 1796635800000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484837
+  },
+  {
+    "id": "cmxy9ndwl00ihvt8yb8v9twzq",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "UTILITIES",
+    "description": "Diesel top-up",
+    "amount": 98000,
+    "date": 1797067800000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484838
+  },
+  {
+    "id": "cmxy9ndwm00ijvt8y6w01ch2b",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "TRANSPORT",
+    "description": "Order deliveries, December",
+    "amount": 84000,
+    "date": 1797413400000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484838
+  },
+  {
+    "id": "cmxy9ndwn00ilvt8y0wkl59lv",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "category": "MISC",
+    "description": "Packaging & branded bags",
+    "amount": 76000,
+    "date": 1797672600000,
+    "createdById": "cmxy9ndqu000bvt8y10qmkbb1",
+    "createdAt": 1797917484839
+  }
+]

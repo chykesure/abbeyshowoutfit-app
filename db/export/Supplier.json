@@ -1,0 +1,34 @@
+[
+  {
+    "id": "cmxy9ndr1000rvt8yv6diw608",
+    "name": "Kano Textile House",
+    "contact": "Alhaji Bello",
+    "phone": "+234 802 111 2233",
+    "email": "sales@kanotextile.ng",
+    "address": "Kantin Kwari Market, Kano"
+  },
+  {
+    "id": "cmxy9ndr1000svt8y558a5sb8",
+    "name": "Lagos Lace Boutique",
+    "contact": "Mrs Adenike",
+    "phone": "+234 803 444 5566",
+    "email": "info@lagoslace.ng",
+    "address": "Balogun Market, Lagos Island"
+  },
+  {
+    "id": "cmxy9ndr2000tvt8ybb6bbxa3",
+    "name": "Abengo Fabrics Ltd",
+    "contact": "Mr Abbey",
+    "phone": "+234 805 999 8877",
+    "email": "orders@abengo.ng",
+    "address": "Wuse Market, Abuja"
+  },
+  {
+    "id": "cmxy9ndr2000uvt8y3c8nc2yj",
+    "name": "Vlisco Nigeria Distributor",
+    "contact": "Chuka",
+    "phone": "+234 809 222 3344",
+    "email": "vlisco@abengo.ng",
+    "address": "Apapa, Lagos"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cmxy9ndwz00jgvt8yx8sfmzj4",
+    "title": "Fashion Illustration Fundamentals, Weekend Intensive",
+    "type": "WORKSHOP",
+    "mode": "PHYSICAL",
+    "description": "Two-day intensive on fashion figure drawing, croquis construction and colour rendering with gouache. All materials included.",
+    "facilitator": "Temi Ogunbanjo (Guest) + Abbeyshow Design Team",
+    "fee": 45000,
+    "capacity": 30,
+    "startDate": 1799488800000,
+    "endDate": 1799596800000,
+    "location": "Show Room, Otapete, Ilesa",
+    "image": null,
+    "active": 1,
+    "createdAt": 1797917484851
+  },
+  {
+    "id": "cmxy9ndx000jhvt8yt800vdky",
+    "title": "Pattern Drafting & Garment Construction, 12-Week Course",
+    "type": "COURSE",
+    "mode": "HYBRID",
+    "description": "Flagship academy programme. Blocks, slopers, dart manipulation and full garment construction with production-floor practice.",
+    "facilitator": "Kofi Mensah & Senior Tailors",
+    "fee": 180000,
+    "capacity": 20,
+    "startDate": 1801818000000,
+    "endDate": 1809100800000,
+    "location": "Show Room, Otapete, Ilesa + Virtual",
+    "image": null,
+    "active": 1,
+    "createdAt": 1797917484852
+  },
+  {
+    "id": "cmxy9ndx000jivt8y694cf0qi",
+    "title": "Fashion Business & Pricing Masterclass (Virtual)",
+    "type": "SEMINAR",
+    "mode": "VIRTUAL",
+    "description": "Costing, pricing psychology, client management and building a fashion brand that scales. Live on Zoom with replay access.",
+    "facilitator": "Adebayo Abiodun (MD)",
+    "fee": 15000,
+    "capacity": 200,
+    "startDate": 1798740000000,
+    "endDate": 1798747200000,
+    "location": "Zoom",
+    "image": null,
+    "active": 1,
+    "createdAt": 1797917484853
+  }
+]

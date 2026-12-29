@@ -1,0 +1,15 @@
+[
+  {
+    "id": "cmxyvw6cd0006nscc9schg6p8",
+    "code": "ROYAL10",
+    "type": "PERCENT",
+    "value": 10,
+    "minSpend": 50000,
+    "expiresAt": null,
+    "usageLimit": 0,
+    "usedCount": 0,
+    "active": 1,
+    "note": "House welcome offer — 10% off orders above 50,000 naira",
+    "createdAt": 1797954846493
+  }
+]

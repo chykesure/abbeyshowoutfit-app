@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cmxy9ndx900kfvt8y3wlwaz4v",
+    "fabricId": "cmxy9ndr7001avt8yflgxxl0p",
+    "type": "IN",
+    "quantity": 100,
+    "fromBranchId": null,
+    "toBranchId": null,
+    "reference": "PO-8891",
+    "note": "Vlisco December batch",
+    "createdById": "cmxy9ndr0000pvt8yeaaeljm5",
+    "createdAt": 1795341600000
+  },
+  {
+    "id": "cmxy9ndx900kgvt8yy5xxaw4w",
+    "fabricId": "cmxy9ndr50010vt8yjfc9xmzj",
+    "type": "OUT",
+    "quantity": 24,
+    "fromBranchId": null,
+    "toBranchId": null,
+    "reference": "ASO-2511-0002",
+    "note": "Bridal party production",
+    "createdById": "cmxy9ndr0000pvt8yeaaeljm5",
+    "createdAt": 1796209200000
+  },
+  {
+    "id": "cmxy9ndx900khvt8yj2eh05is",
+    "fabricId": "cmxy9ndr2000wvt8yznr5p8bg",
+    "type": "OUT",
+    "quantity": 14,
+    "fromBranchId": null,
+    "toBranchId": null,
+    "reference": "ASO-2601-0001",
+    "note": "Gold agbada commission",
+    "createdById": "cmxy9ndr0000pvt8yeaaeljm5",
+    "createdAt": 1797422400000
+  },
+  {
+    "id": "cmxy9ndx900kivt8yimtasdkz",
+    "fabricId": "cmxy9ndr50012vt8ydwippa8d",
+    "type": "ADJUSTMENT",
+    "quantity": -4,
+    "fromBranchId": null,
+    "toBranchId": null,
+    "reference": "ADJ-2231",
+    "note": "Cutting floor reconciliation",
+    "createdById": "cmxy9ndr0000pvt8yeaaeljm5",
+    "createdAt": 1797267600000
+  }
+]

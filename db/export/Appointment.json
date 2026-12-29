@@ -1,0 +1,98 @@
+[
+  {
+    "id": "cmxy9ndwn00invt8ye2b5hf2c",
+    "customerId": "cmxy9nds0003wvt8yuaotmpg4",
+    "orderId": null,
+    "type": "FITTING",
+    "date": 1798023600000,
+    "time": "4:00 PM",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "status": "SCHEDULED",
+    "notes": null,
+    "createdAt": 1797917484840
+  },
+  {
+    "id": "cmxy9ndwo00ipvt8yuhfrs2f2",
+    "customerId": "cmxy9nds0003wvt8yuaotmpg4",
+    "orderId": null,
+    "type": "MEASUREMENT",
+    "date": 1798196400000,
+    "time": "11:30 AM",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "status": "SCHEDULED",
+    "notes": null,
+    "createdAt": 1797917484840
+  },
+  {
+    "id": "cmxy9ndwo00irvt8yon65nh1h",
+    "customerId": "cmxy9nds1003yvt8yoe9xsmtn",
+    "orderId": null,
+    "type": "DELIVERY",
+    "date": 1798369200000,
+    "time": "11:30 AM",
+    "branchId": "cmxy9ndqr0001vt8yjsd5sofx",
+    "status": "SCHEDULED",
+    "notes": null,
+    "createdAt": 1797917484841
+  },
+  {
+    "id": "cmxy9ndwo00itvt8yd1oxeddi",
+    "customerId": "cmxy9nds20040vt8yfscc2df0",
+    "orderId": null,
+    "type": "FITTING",
+    "date": 1798542000000,
+    "time": "11:30 AM",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "status": "SCHEDULED",
+    "notes": null,
+    "createdAt": 1797917484841
+  },
+  {
+    "id": "cmxy9ndwp00ivvt8y90agzgya",
+    "customerId": "cmxy9nds30044vt8ycet44gqn",
+    "orderId": null,
+    "type": "CONSULTATION",
+    "date": 1798714800000,
+    "time": "1:00 PM",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "status": "SCHEDULED",
+    "notes": null,
+    "createdAt": 1797917484841
+  },
+  {
+    "id": "cmxy9ndwq00ixvt8yyliuutlo",
+    "customerId": "cmxy9nds50048vt8yyxrotsmy",
+    "orderId": null,
+    "type": "FITTING",
+    "date": 1798887600000,
+    "time": "11:30 AM",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "status": "SCHEDULED",
+    "notes": null,
+    "createdAt": 1797917484842
+  },
+  {
+    "id": "cmxy9ndwq00izvt8yug0q32rv",
+    "customerId": "cmxy9nds0003wvt8yuaotmpg4",
+    "orderId": null,
+    "type": "FITTING",
+    "date": 1797591600000,
+    "time": "10:00 AM",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "status": "COMPLETED",
+    "notes": null,
+    "createdAt": 1797917484843
+  },
+  {
+    "id": "cmxy9ndwr00j1vt8y314ur2a7",
+    "customerId": "cmxy9nds20040vt8yfscc2df0",
+    "orderId": null,
+    "type": "CONSULTATION",
+    "date": 1797246000000,
+    "time": "1:00 PM",
+    "branchId": "cmxy9ndqp0000vt8yeuxa612l",
+    "status": "COMPLETED",
+    "notes": null,
+    "createdAt": 1797917484843
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "cmxyyv4pz0008ns9fdtbr8f0y",
+    "kind": "LOGIN_SUCCESS",
+    "email": "md@abbeyshowoutfit.com",
+    "ip": "21.0.0.1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "detail": "Staff sign-in (MANAGING_DIRECTOR)",
+    "severity": "INFO",
+    "createdAt": 1797959836583
+  },
+  {
+    "id": "cmxyz89x9000dns9fh5s2kpsn",
+    "kind": "LOGIN_SUCCESS",
+    "email": "aba.bm@abbeyshowoutfit.com",
+    "ip": "21.0.0.1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "detail": "Staff sign-in (BRANCH_MANAGER)",
+    "severity": "INFO",
+    "createdAt": 1797960449853
+  },
+  {
+    "id": "cmxyzo6440004ns3nmylt2qsg",
+    "kind": "LOGIN_SUCCESS",
+    "email": "md@abbeyshowoutfit.com",
+    "ip": "::1",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "detail": "Staff sign-in (MANAGING_DIRECTOR)",
+    "severity": "INFO",
+    "createdAt": 1797961191413
+  },
+  {
+    "id": "cmxyzoncs000nns3nwx7ik1j5",
+    "kind": "LOGIN_SUCCESS",
+    "email": "md@abbeyshowoutfit.com",
+    "ip": "::1",
+    "userAgent": "curl/8.14.1",
+    "detail": "Staff sign-in (MANAGING_DIRECTOR)",
+    "severity": "INFO",
+    "createdAt": 1797961213756
+  },
+  {
+    "id": "cmxyzowqa0019ns3nntr1491m",
+    "kind": "LOGIN_SUCCESS",
+    "email": "marketer.test@abbeyshowoutfit.com",
+    "ip": "::1",
+    "userAgent": "curl/8.14.1",
+    "detail": "Staff sign-in (MARKETER)",
+    "severity": "INFO",
+    "createdAt": 1797961225907
+  },
+  {
+    "id": "cmxyzqtdu001sns3nf8eyc0vc",
+    "kind": "LOGIN_SUCCESS",
+    "email": "md@abbeyshowoutfit.com",
+    "ip": "::1",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "detail": "Staff sign-in (MANAGING_DIRECTOR)",
+    "severity": "INFO",
+    "createdAt": 1797961314882
+  },
+  {
+    "id": "cmxyzrdtk001vns3nzll8cigf",
+    "kind": "LOGIN_SUCCESS",
+    "email": "tailor.ibrahim@abbeyshowoutfit.com",
+    "ip": "::1",
+    "userAgent": "curl/8.14.1",
+    "detail": "Staff sign-in (TAILOR)",
+    "severity": "INFO",
+    "createdAt": 1797961341368
+  },
+  {
+    "id": "cmxyzrkbl001yns3nke197oo9",
+    "kind": "LOGIN_SUCCESS",
+    "email": "gm@abbeyshowoutfit.com",
+    "ip": "::1",
+    "userAgent": "curl/8.14.1",
+    "detail": "Staff sign-in (GENERAL_MANAGER)",
+    "severity": "INFO",
+    "createdAt": 1797961349794
+  },
+  {
+    "id": "cmy8k6c230002v1dc5wl7nksx",
+    "kind": "LOGIN_SUCCESS",
+    "email": "md@abbeyshowoutfit.com",
+    "ip": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "detail": "Staff sign-in (MANAGING_DIRECTOR)",
+    "severity": "INFO",
+    "createdAt": 1798539826828
+  },
+  {
+    "id": "cmy8ky13s0005v1dc4sxig17f",
+    "kind": "LOGIN_SUCCESS",
+    "email": "md@abbeyshowoutfit.com",
+    "ip": "::1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "detail": "Staff sign-in (MANAGING_DIRECTOR)",
+    "severity": "INFO",
+    "createdAt": 1798541119000
+  }
+]

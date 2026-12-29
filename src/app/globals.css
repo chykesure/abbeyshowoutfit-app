@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #d4a017;
+  --gold-light: #f0c75e;
+  --royal: #c8102e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-900 text-ivory font-sans antialiased;
+}
+
+::selection {
+  background: rgba(212, 160, 23, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8c6508;
+}
+
+@layer components {
+  .container-lux {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .kicker {
+    @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-500;
+  }
+
+  .gold-text {
+    @apply bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600 bg-clip-text text-transparent;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-gold {
+    @apply btn bg-gradient-to-b from-gold-400 to-gold-600 text-ink-950 shadow-gold hover:from-gold-300 hover:to-gold-500 hover:brightness-110;
+  }
+  .btn-red {
+    @apply btn bg-gradient-to-b from-royal-400 to-royal-600 text-white hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn border border-gold-500/40 text-gold-300 hover:border-gold-400 hover:bg-gold-500/10;
+  }
+  .btn-dark {
+    @apply btn border border-white/10 bg-ink-800 text-ivory hover:border-white/25 hover:bg-ink-700;
+  }
+  .btn-sm {
+    @apply rounded-md px-3 py-1.5 text-xs;
+  }
+
+  .card {
+    @apply rounded-xl border border-white/10 bg-ink-850 shadow-card;
+  }
+  .card-hover {
+    @apply card transition-all duration-300 hover:border-gold-500/40 hover:shadow-gold;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-white/10 bg-ink-800 px-3 py-2.5 text-sm text-ivory placeholder:text-white/30 focus:border-gold-500/60 focus:outline-none focus:ring-1 focus:ring-gold-500/40;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-stone2;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold;
+  }
+
+  .table-lux {
+    @apply w-full text-left text-sm;
+  }
+  .table-lux thead th {
+    @apply border-b border-white/10 px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-stone2;
+  }
+  .table-lux tbody td {
+    @apply border-b border-white/5 px-4 py-3.5 text-ivory/90;
+  }
+  .table-lux tbody tr {
+    @apply transition-colors hover:bg-gold-500/5;
+  }
+
+  .nav-link {
+    @apply text-[13px] font-medium uppercase tracking-wider text-ivory/70 transition-colors hover:text-gold-400;
+  }
+}
+
+.hero-overlay {
+  background: linear-gradient(180deg, rgba(7, 7, 7, 0.55) 0%, rgba(7, 7, 7, 0.75) 55%, #0a0a0a 100%);
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.7), transparent);
+}
+
+.pattern-bg {
+  background-image: radial-gradient(rgba(212, 160, 23, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ============ GLITTER LAYER ============ */
+
+/* animated gold gradient text */
+.gold-text {
+  background-size: 200% auto;
+  animation: goldShift 6s ease-in-out infinite;
+}
+@keyframes goldShift {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+/* shimmer sweep across gold buttons */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: shimmer 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shimmer {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* twinkling stars for the hero */
+.twinkle-layer {
+  background-image:
+    radial-gradient(2px 2px at 12% 30%, rgba(240, 199, 94, 0.9), transparent 55%),
+    radial-gradient(1.5px 1.5px at 78% 18%, rgba(255, 255, 255, 0.8), transparent 55%),
+    radial-gradient(1.5px 1.5px at 55% 42%, rgba(240, 199, 94, 0.75), transparent 55%),
+    radial-gradient(2px 2px at 32% 12%, rgba(255, 255, 255, 0.7), transparent 55%),
+    radial-gradient(1.5px 1.5px at 88% 52%, rgba(240, 199, 94, 0.65), transparent 55%),
+    radial-gradient(2px 2px at 8% 68%, rgba(255, 255, 255, 0.55), transparent 55%),
+    radial-gradient(1.5px 1.5px at 68% 75%, rgba(240, 199, 94, 0.6), transparent 55%),
+    radial-gradient(1.5px 1.5px at 45% 85%, rgba(255, 255, 255, 0.5), transparent 55%);
+  animation: twinkle 4.5s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  0% { opacity: 0.15; }
+  40% { opacity: 0.85; }
+  60% { opacity: 0.4; }
+  100% { opacity: 0.9; }
+}
+
+/* subtle breathing glow on the crown divider */
+.gold-divider {
+  animation: dividerGlow 5s ease-in-out infinite;
+}
+@keyframes dividerGlow {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+/* gentle lift + glow for primary cards on hover */
+.card-hover:hover {
+  box-shadow: 0 10px 40px rgba(212, 160, 23, 0.22), 0 0 0 1px rgba(212, 160, 23, 0.28);
+  transform: translateY(-3px);
+}
+
+/* slow royal shimmer on the navbar ribbon */
+.ribbon-shimmer {
+  background-size: 200% auto;
+  animation: goldShift 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-text, .btn-gold::after, .twinkle-layer, .gold-divider, .ribbon-shimmer {
+    animation: none !important;
+  }
+}

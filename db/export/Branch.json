@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cmxy9ndqp0000vt8yeuxa612l",
+    "name": "Show Room, Otapete",
+    "code": "SHOWROOM",
+    "address": "Adjacent to Otapete Church, Otapete",
+    "city": "Ilesa",
+    "state": "Osun",
+    "country": "Nigeria",
+    "phone": "+234 703 318 5865",
+    "email": "hello@abbeyshowoutfit.com",
+    "isHeadQuarter": 1,
+    "active": 1,
+    "createdAt": 1797917484626
+  },
+  {
+    "id": "cmxy9ndqr0001vt8yjsd5sofx",
+    "name": "Production Office, Oko-Oye",
+    "code": "PROD-OFFICE",
+    "address": "Beside the Apostelic Church, Oko-Oye",
+    "city": "Ilesa",
+    "state": "Osun",
+    "country": "Nigeria",
+    "phone": "+234 703 318 5865",
+    "email": "production@abbeyshowoutfit.com",
+    "isHeadQuarter": 0,
+    "active": 1,
+    "createdAt": 1797917484627
+  }
+]

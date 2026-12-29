@@ -1,0 +1,20 @@
+{
+  "name": "Abbeyshowoutfit — Bespoke Fashion, Royal Craftsmanship",
+  "short_name": "Abbeyshow",
+  "description": "The house of Abbeyshow Outfit: ready-to-wear and bespoke fashion since 2011. Shop the collection, order bespoke pieces, open Aso-Ebi groups and track every stitch.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Track My Order", "url": "/track" },
+    { "name": "Shop The Collection", "url": "/shop" },
+    { "name": "Custom Order", "url": "/custom-order" }
+  ]
+}

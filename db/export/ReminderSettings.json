@@ -1,0 +1,11 @@
+[
+  {
+    "id": "cmxyaf1mg0000vtzgtrxkrnvl",
+    "firstReminderDays": 7,
+    "finalReminderDays": 2,
+    "notifyRoles": "PRODUCTION_MANAGER,BRANCH_MANAGER",
+    "autoNotify": 1,
+    "messageTemplate": "Hello {customer}, your {item} (order {orderNo}) will be ready on {date}. Please confirm delivery arrangements. Thank you!",
+    "updatedAt": 1797936768921
+  }
+]
